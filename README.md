@@ -1,10 +1,21 @@
 # Ricochet Skills
 
-Agent skills that deploy and run your R, Julia, and Python work on [ricochet](https://ricochet.rs), for Claude Code and Codex.
+Agent skills that deploy and run your R, Julia, and Python work on [ricochet](https://ricochet.rs), for pi, Claude Code, and Codex.
 
 Use natural langauge to connect to a `ricochet` server, deploy an application, trigger a script via REST API, and more.
 
 ## Install
+
+In pi, install the repository as one package:
+
+```bash
+pi install git:github.com/ricochet-rs/skills@main
+```
+
+Pi reads the package on the next start or after `/reload`, and loads every skill listed below as a `/skill:<name>` command, such as `/skill:ricochet-cli` and `/skill:ricochet-install`.
+Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/ricochet-rs/skills`.
+
+The plugin split below applies only to Claude Code and Codex; pi loads both skill sets from the same package.
 
 In Claude Code:
 
@@ -94,6 +105,7 @@ You need a ricochet instance to deploy to:
 ## Repository layout
 
 ```text
+package.json                        pi package manifest (`pi.skills`)
 .claude-plugin/marketplace.json     Claude Code marketplace
 .agents/plugins/marketplace.json    Codex marketplace
 plugins/
@@ -153,6 +165,8 @@ On every build it publishes the same agent files on both sites:
 
 Each eval prompt becomes an example query for the skill its grader loads, so a new eval also improves `ai-catalog.json`.
 Change the shared crawler list, Content Signals, and link relations in `discovery/policy.ts` and `discovery/artifacts.ts`.
+
+`discovery/` is library code for the Astro integration, not a pi extension, so the pi manifest exposes only the skills.
 
 ```sh
 bun install
