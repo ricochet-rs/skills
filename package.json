@@ -8,6 +8,9 @@
     "./artifacts": "./discovery/artifacts.ts",
     "./policy": "./discovery/policy.ts"
   },
+  "pi": {
+    "skills": ["./plugins/ricochet/skills", "./plugins/ricochet-admin/skills"]
+  },
   "scripts": {
     "test": "bun test discovery",
     "check": "tsc --noEmit"
