@@ -9,11 +9,11 @@ Use natural langauge to connect to a `ricochet` server, deploy an application, t
 In pi, install the repository as one package:
 
 ```bash
-pi install git:github.com/philipp-baumann/skills@main
+pi install git:github.com/ricochet-rs/skills@main
 ```
 
 Pi reads the package on the next start or after `/reload`, and loads every skill listed below as a `/skill:<name>` command, such as `/skill:ricochet-cli` and `/skill:ricochet-install`.
-Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/philipp-baumann/skills`.
+Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/ricochet-rs/skills`.
 
 The plugin split below applies only to Claude Code and Codex; pi loads both skill sets from the same package.
 
