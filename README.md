@@ -6,6 +6,8 @@ Use natural langauge to connect to a `ricochet` server, deploy an application, t
 
 ## Install
 
+Use `npx skills add ricochet-rs/skills` for simple installation.
+
 ### Claude Code:
 
 ```bash
@@ -20,7 +22,7 @@ Use natural langauge to connect to a `ricochet` server, deploy an application, t
 codex plugin marketplace add ricochet-rs/skills
 ```
 
-Then install **Ricochet** or **Ricochet Admin** from the Codex plugins directory.
+Then install **ricochet** or **ricochet Admin** from the Codex plugins directory.
 
 ## Plugins
 
