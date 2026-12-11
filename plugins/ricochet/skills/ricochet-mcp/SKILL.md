@@ -1,0 +1,127 @@
+---
+name: ricochet-mcp
+description: Use for questions about connecting Claude Code, Claude Desktop, claude.ai, ChatGPT, Cursor, or another AI assistant to Ricochet through MCP, such as running `ricochet mcp`, adding the server's `/api/v0/mcp` endpoint, signing in with OAuth or an API key, what the assistant can see and do, disconnecting an app, and errors like "This app is not registered with this server", "Invalid API key", or "serving local tools only".
+---
+
+# Connect an AI assistant to Ricochet
+
+There are two ways to connect an assistant:
+
+- **`ricochet mcp`**, the CLI's MCP server over stdio. It uses the server and API key that `ricochet login` saved, and adds tools that deploy local projects. Use it for assistants that run on your machine, such as Claude Code and Cursor.
+- **The server's endpoint** at `https://<server>/api/v0/mcp`, built into Ricochet 0.25 and later. Use it for assistants that cannot run a local command, such as claude.ai and ChatGPT.
+
+Either way, the assistant sees what you see: the items you own or collaborate on, with your role on each.
+Admins can list every item on the server.
+
+On Ricochet Cloud, the server address is the instance address, such as `https://prod-acme-corp.cloud.ricochet.rs`.
+
+## `ricochet mcp`
+
+The `ricochet` plugin for Claude Code and Codex, and the pi package, start `ricochet mcp` for you.
+Sign in once with the CLI first, as the `ricochet-cli` skill describes:
+
+```sh
+ricochet login
+```
+
+In Codex, turn the plugin's server on or off and set how its tools are approved in the Codex config:
+
+```toml
+[plugins."ricochet".mcp_servers.ricochet]
+enabled = true
+```
+
+In pi, the `ricochet-rs/skills` package registers the server for each session, so `pi mcp list` does not show it.
+Run `/mcp` to see it.
+A `ricochet` entry in `~/.pi/agent/mcp.json` or `.pi/mcp.json` takes its place.
+To add it to pi without the package:
+
+```sh
+pi mcp add ricochet -- ricochet mcp
+```
+
+To add it to Claude Code without the plugin:
+
+```sh
+claude mcp add ricochet -- ricochet mcp
+```
+
+At startup, `ricochet mcp` connects to the default server's `/api/v0/mcp` with the saved API key and offers the server's tools.
+To use another saved server, start it with `ricochet mcp --server <SERVER>`, or set `RICOCHET_SERVER`.
+
+It also adds two tools that run on your machine.
+Each takes the absolute path of a directory that has a `_ricochet.toml`:
+
+| Tool | What it does |
+| --- | --- |
+| `preview_bundle` | Lists the files a deploy would send, like `ricochet deploy --dry-run` |
+| `deploy` | Deploys the directory, like `ricochet deploy` |
+
+When it finds no saved server or API key, or the server does not answer, it logs `serving local tools only` and offers only these two tools.
+Run `ricochet login`, check that the server runs Ricochet 0.25 or later, and restart the assistant.
+
+## The server's endpoint
+
+### Claude Code
+
+```sh
+claude mcp add --transport http ricochet https://ricochet.example.com/api/v0/mcp
+```
+
+Then run `/mcp`, select **ricochet**, and select **Authenticate**.
+
+### Other assistants
+
+Use `https://<server>/api/v0/mcp` and sign in with OAuth:
+
+- **claude.ai and Claude Desktop**: add a custom connector with the address and keep the default sign-in.
+- **ChatGPT**: add a connector with the address and choose OAuth.
+- **Cursor**: add the server to `mcp.json`:
+
+  ```json
+  {
+    "mcpServers": {
+      "ricochet": { "url": "https://ricochet.example.com/api/v0/mcp" }
+    }
+  }
+  ```
+
+### Sign in
+
+When the assistant asks, sign in to Ricochet in the browser.
+Check the app name and the return address, then select **Allow**.
+The assistant stays signed in as long as it uses Ricochet at least once every 30 days.
+
+### Use an API key instead
+
+Use a key for scripts and for clients that cannot sign in through a browser.
+
+1. Open **Credentials** in the sidebar and select **Create API Key**.
+2. Keep **List and read items** ticked under **API Key permissions**. Ricochet refuses a key without it.
+3. Send the key in the `Authorization` header as `Key <api_key>`:
+
+```sh
+claude mcp add --transport http ricochet https://ricochet.example.com/api/v0/mcp \
+  --header "Authorization: Key rico_..."
+```
+
+The assistant can do only what the key allows.
+Never write the key into a file that is committed.
+
+### Disconnect an app
+
+Open **Profile** from the user menu, find the app under **Connected apps**, and select **Disconnect**.
+The app is signed out at once and must ask again before it can use Ricochet.
+
+## Errors
+
+| Error | Fix |
+| --- | --- |
+| `no API key configured, run ricochet login to add one` | Run `ricochet login`, then restart the assistant. |
+| `serving local tools only` | `ricochet mcp` could not reach the server's endpoint. See [`ricochet mcp`](#ricochet-mcp). |
+| `This app is not registered with this server` | Remove the connection in the assistant and add it again. |
+| `Invalid API key` or `Expired API key` | Create a new key, or run `ricochet login` again. |
+| `This account is locked` | Ask an admin to restore access. |
+| The key is refused | Create the key with **List and read items** ticked. |
+
+To change settings, run tasks, or manage environment variables, use the `ricochet-cli` skill.
