@@ -65,5 +65,6 @@ Ricochet reads it only on the first deploy, so change it later in the task's set
 
 Ricochet reads `[resources]` on the first deploy.
 After that, edit the table and run `ricochet app settings update` or `ricochet task settings update`.
+Limits can also be changed in the web UI, which does not update the local file, so fetch the server's settings with `ricochet app toml` or `ricochet task toml` first.
 These commands send only the CPU and memory keys, so `restore_timeout` does not change after the first deploy.
 On Kubernetes, the change is applied to the running app without a redeploy.

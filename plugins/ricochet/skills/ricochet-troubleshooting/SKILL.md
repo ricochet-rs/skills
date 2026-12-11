@@ -77,3 +77,4 @@ Common causes:
 
 `_ricochet.toml` edits reach the server only through `ricochet app settings update` or `ricochet task settings update`, and `[schedule]` is read only on the first deploy.
 Compare the local file with the server using `ricochet app settings` or `ricochet app toml <ID>`, as the `ricochet-cli` skill describes.
+A setting that changes back after `settings update` was usually changed in the web UI and then overwritten by a stale local file, so fetch the server's settings before every update.

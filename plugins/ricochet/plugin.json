@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ricochet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deploy and run Shiny apps, APIs, Quarto reports, notebooks, and R, Python, and Julia scripts on Ricochet.",
   "author": {
     "name": "Ricochet",

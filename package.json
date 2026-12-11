@@ -9,7 +9,8 @@
     "./policy": "./discovery/policy.ts"
   },
   "pi": {
-    "skills": ["./plugins/ricochet/skills", "./plugins/ricochet-admin/skills"]
+    "skills": ["./plugins/ricochet/skills", "./plugins/ricochet-admin/skills"],
+    "extensions": ["./pi/ricochet-mcp.ts"]
   },
   "scripts": {
     "test": "bun test discovery",

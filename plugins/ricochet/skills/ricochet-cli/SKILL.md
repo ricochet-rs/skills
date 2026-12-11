@@ -107,6 +107,9 @@ On failure it is `{"event":"error",...}` with a `kind` of `project`, `auth`, `ne
 
 Pass `--debug` to show the request and response when a command fails.
 
+`ricochet mcp` serves the CLI as an MCP server over stdio, with `preview_bundle` and `deploy` tools plus the server's own tools.
+The `ricochet` plugin starts it in Claude Code and Codex, the pi package starts it in pi, and the `ricochet-mcp` skill covers setting it up.
+
 ## Connect to a server
 
 Servers are named profiles in `~/.config/ricochet/config.toml` on every platform:
@@ -236,30 +239,30 @@ ricochet task schedule <ID> "0 9 * * 1-5"
 
 ## Change settings
 
-Edits to `_ricochet.toml` reach the server only when applied:
+The first deploy creates the item with the settings in `_ricochet.toml`.
+After that, settings can change in two places: in `_ricochet.toml`, applied with `ricochet app settings update`, and in the web UI.
+A change made in the web UI or the API never reaches the local file, so the two drift apart.
+A redeploy does not apply settings edits either.
+
+Always fetch the server's settings before changing any:
 
 ```sh
-ricochet app settings
-ricochet app settings update
-ricochet task settings update -f
+ricochet app toml        # the settings as the server has them
+ricochet app settings    # how the local file differs from the server
 ```
 
-`settings` shows how the local file differs from the server, and `update` applies it.
+Copy any tables that changed on the server into the local file, keeping the local `id`.
+Then make the edit and apply it:
 
-## Keep `_ricochet.toml` in sync
+```sh
+ricochet app settings update
+```
 
-The local file and the server drift apart:
+Never run `settings update` without fetching first.
+It sends the local file, so a stale file reverts changes someone made in the web UI.
 
-- A redeploy does not apply settings edits.
-- `[schedule]` is read only when the item is created.
-- Changes made in the web UI or the API never reach the local file.
-
-Run `ricochet app settings` or `ricochet task settings` before changing settings, and decide which side is right.
-
-- **The server is right**: copy the differing tables from `ricochet app toml <ID>` or `ricochet task toml <ID>` into the local file, keeping the local `id`.
-- **The local file is right**: run `ricochet app settings update` or `ricochet task settings update`.
-
-After a change through `ricochet task schedule` or the web UI, update the local file to match.
+Tasks use `ricochet task toml`, `ricochet task settings`, and `ricochet task settings update`.
+`[schedule]` is read only when the item is created, so change it with `ricochet task schedule` and then update the local file to match.
 
 ## Environment variables
 

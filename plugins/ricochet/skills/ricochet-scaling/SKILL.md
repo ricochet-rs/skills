@@ -71,5 +71,7 @@ inactive_timeout = 3600
 
 Ricochet reads `[serve]` on the first deploy.
 After that, edit the table and run `ricochet app settings update`, or change the values on the app's scaling page in the web UI.
+A change in the web UI does not reach the local file, so run `ricochet app toml` and copy the server's `[serve]` into the file before editing it.
+Otherwise `settings update` reverts the web UI change.
 
 Run `ricochet app instances` to see how many instances are running and how many connections each has open.

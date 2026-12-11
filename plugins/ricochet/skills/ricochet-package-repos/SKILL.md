@@ -71,3 +71,4 @@ If a deploy keeps installing from an unexpected repository, ask the admin how th
 After the first deploy, apply a change with `ricochet app settings update` or `ricochet task settings update`, then redeploy so packages install from the new repository.
 
 R repositories can also be changed on the item's **Runtime** page in the web UI.
+That change does not reach the local file, so run `ricochet app toml` or `ricochet task toml` and copy the server's `[repositories]` into the file before editing it.

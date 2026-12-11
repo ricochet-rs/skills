@@ -6,6 +6,8 @@ Use natural langauge to connect to a `ricochet` server, deploy an application, t
 
 ## Install
 
+Use `npx skills add ricochet-rs/skills` for simple installation.
+
 ### Claude Code:
 
 ```bash
@@ -20,7 +22,19 @@ Use natural langauge to connect to a `ricochet` server, deploy an application, t
 codex plugin marketplace add ricochet-rs/skills
 ```
 
-Then install **Ricochet** or **Ricochet Admin** from the Codex plugins directory.
+Then install **ricochet** or **ricochet Admin** from the Codex plugins directory.
+
+### MCP server
+
+The `ricochet` plugin for Claude Code and Codex, and the pi package, start `ricochet mcp`, the CLI's MCP server, so your assistant can list your items and deploy projects.
+It uses the server you signed in to with the CLI, so sign in once before you start your assistant:
+
+```bash
+ricochet login
+```
+
+Listing items needs Ricochet 0.25 or later on the server.
+To connect another assistant, see [AI Assistants](https://docs.ricochet.rs/latest/user/managing-content/5-ai-assistants/) or ask the `ricochet-mcp` skill.
 
 ## Plugins
 
@@ -43,6 +57,7 @@ Pi reads the package on the next start or after `/reload`, and loads every skill
 Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/ricochet-rs/skills`.
 
 The plugin split below applies only to Claude Code and Codex; pi loads both skill sets from the same package.
+The package also has a pi extension that starts `ricochet mcp`, as described in [MCP server](#mcp-server).
 
 ## Create an instance
 
@@ -60,6 +75,7 @@ You need a ricochet instance to deploy to:
 - "Schedule this Python script to run every weekday at 9 AM."
 - "Run my Jupyter notebook whenever we push to GitHub."
 - "Why did my last deployment fail?"
+- "Connect Claude Desktop to our Ricochet server."
 
 **Build for Ricochet**
 
@@ -91,6 +107,7 @@ You need a ricochet instance to deploy to:
 | `ricochet-resources`       | Set CPU and memory for apps and tasks                                         |
 | `ricochet-package-repos`   | Choose where R and Python packages install from                               |
 | `ricochet-troubleshooting` | Find out why a deployment, app, or task failed                                |
+| `ricochet-mcp`             | Connect Claude, ChatGPT, Cursor, or another assistant to Ricochet's MCP server |
 
 ### `ricochet-admin`
 
@@ -107,13 +124,16 @@ You need a ricochet instance to deploy to:
 ## Repository layout
 
 ```text
-package.json                        pi package manifest (`pi.skills`)
+package.json                        pi package manifest (`pi.skills`, `pi.extensions`)
+pi/ricochet-mcp.ts                  pi extension that starts `ricochet mcp`
 .claude-plugin/marketplace.json     Claude Code marketplace
 .agents/plugins/marketplace.json    Codex marketplace
 plugins/
 ├── ricochet/
 │   ├── plugin.json                 Codex manifest
 │   ├── .claude-plugin/plugin.json  Claude Code manifest
+│   ├── mcp.json                    Starts `ricochet mcp` in Codex
+│   ├── .mcp.json                   Starts `ricochet mcp` in Claude Code
 │   ├── skills/
 │   └── evals/
 └── ricochet-admin/
@@ -168,7 +188,7 @@ On every build it publishes the same agent files on both sites:
 Each eval prompt becomes an example query for the skill its grader loads, so a new eval also improves `ai-catalog.json`.
 Change the shared crawler list, Content Signals, and link relations in `discovery/policy.ts` and `discovery/artifacts.ts`.
 
-`discovery/` is library code for the Astro integration, not a pi extension, so the pi manifest exposes only the skills.
+`discovery/` is library code for the Astro integration, not a pi extension, so the pi manifest exposes only the skills and `pi/ricochet-mcp.ts`.
 
 ```sh
 bun install
