@@ -61,7 +61,11 @@ Fall back to an empty prefix when the variable is absent, so the app still runs 
 | `PORT` | The port to listen on (apps only) |
 | `RICOCHET_CONTENT_ID` | The item's ID, which is also the `aud` of the user token |
 | `RICOCHET_URL` | The server's base URL, for calling back to it |
+| `RICOCHET_CONTENT_SLUG` | The item's `slug`, set only when the item has one |
 | `BASEPATH` | `/app/<content-id>` (Julia services only) |
+
+Changing an app's slug or entrypoint restarts its running instances, so they pick up the new `RICOCHET_CONTENT_SLUG`.
+Saving the settings without changing either one does not restart the app.
 
 User-defined variables are set with `ricochet app env-vars set` or `ricochet task env-vars set`, never committed to the bundle.
 `.env` and `.Renviron` are left out of every deploy.

@@ -56,6 +56,8 @@ Enterprise features stop, the Community Edition limits apply, and every signed-i
 The same happens when the license fails validation at startup.
 Ricochet starts as the Community Edition, checks the license every hour, and applies it once it validates.
 
+Renew the license to get everything back, or email contact@ricochet.rs for help.
+
 ## Managed hosting
 
 [Ricochet Cloud](https://cloud.ricochet.rs) runs the server for you, with a free 14-day trial and billing by usage, so it needs no license.

@@ -1,6 +1,6 @@
 {
   "name": "ricochet-admin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Install, configure, and run a Ricochet server, including sign-in, execution backends, databases, monitoring, and licensing.",
   "author": {
     "name": "Ricochet",
