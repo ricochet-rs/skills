@@ -70,6 +70,8 @@ Packages that compile from source need system libraries, listed in [references/h
 Ricochet migrates its database on start.
 Back up the `home` directory, or the database and home volume, before upgrading.
 
+After the upgrade, each signed-in user sees a banner with a link to the release notes until they dismiss it.
+
 ## After installing
 
 Use the `ricochet-server-config` skill for `ricochet-config.toml`, the `ricochet-execution` skill for where content runs, the `ricochet-monitoring` skill for logs and metrics, and the `ricochet-licensing` skill to add a license.

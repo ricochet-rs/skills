@@ -13,11 +13,25 @@ There are two ways to connect an assistant:
 Either way, the assistant sees what you see: the items you own or collaborate on, with your role on each.
 Admins can list every item on the server.
 
+The server's endpoint offers these tools, which only read:
+
+| Tool | What it does |
+| --- | --- |
+| `list_items` | Lists the items you can access, with each item's owner and your role on it |
+| `get_ricochet_toml` | Gets an item's `_ricochet.toml`, without its environment variables, for items you can publish |
+| `list_deployments` | Lists every deployment of an item |
+| `get_deployment` | Gets one deployment and whether its packages are still installing |
+| `list_deployment_logs` | Lists the IDs of a deployment's package install logs, one per architecture |
+| `list_instances` | Lists an app's running instances, with each one's connections, start time, and peak memory |
+
+Use `get_ricochet_toml` to fetch the server's settings before changing `_ricochet.toml`, as the `ricochet-cli` skill describes.
+
 On Ricochet Cloud, the server address is the instance address, such as `https://prod-acme-corp.cloud.ricochet.rs`.
 
 ## `ricochet mcp`
 
 The `ricochet` plugin for Claude Code and Codex, and the pi package, start `ricochet mcp` for you.
+It needs CLI 1.5.0 or later, so run `ricochet self update` on an older CLI.
 Sign in once with the CLI first, as the `ricochet-cli` skill describes:
 
 ```sh
@@ -57,7 +71,7 @@ Each takes the absolute path of a directory that has a `_ricochet.toml`:
 | `preview_bundle` | Lists the files a deploy would send, like `ricochet deploy --dry-run` |
 | `deploy` | Deploys the directory, like `ricochet deploy` |
 
-When it finds no saved server or API key, or the server does not answer, it logs `serving local tools only` and offers only these two tools.
+When it finds no saved server or API key, or the server does not answer, it logs `could not reach the server's MCP endpoint, serving local tools only` with the reason, and offers only these two tools.
 Run `ricochet login`, check that the server runs Ricochet 0.25 or later, and restart the assistant.
 
 ## The server's endpoint
@@ -117,8 +131,9 @@ The app is signed out at once and must ask again before it can use Ricochet.
 
 | Error | Fix |
 | --- | --- |
-| `no API key configured, run ricochet login to add one` | Run `ricochet login`, then restart the assistant. |
-| `serving local tools only` | `ricochet mcp` could not reach the server's endpoint. See [`ricochet mcp`](#ricochet-mcp). |
+| The `ricochet` MCP server fails to start | Install the CLI, or update it to 1.5.0 or later with `ricochet self update`, as the `ricochet-cli` skill describes. |
+| `serving local tools only` with `no API key configured` | Run `ricochet login`, then restart the assistant. |
+| `serving local tools only` with any other reason | Check that the server runs Ricochet 0.25 or later and answers at its address, then restart the assistant. |
 | `This app is not registered with this server` | Remove the connection in the assistant and add it again. |
 | `Invalid API key` or `Expired API key` | Create a new key, or run `ricochet login` again. |
 | `This account is locked` | Ask an admin to restore access. |

@@ -1,6 +1,6 @@
 ---
 name: ricochet-server-config
-description: Use for questions about configuring a self-hosted Ricochet server in ricochet-config.toml, such as where the file lives, overriding settings with environment variables, setting the public URL and ports, moving from SQLite to Postgres, storing encryption keys, limiting deployment history and bundle size, setting server-wide package repositories like CRAN or a private PyPI, default memory limits, package install timeouts, the time limit on task runs, or sending email notifications through an SMTP mail server.
+description: Use for questions about configuring a self-hosted Ricochet server in ricochet-config.toml, such as where the file lives, overriding settings with environment variables, setting the public URL and ports, moving from SQLite to Postgres, storing encryption keys, limiting deployment history and bundle size, setting server-wide package repositories like CRAN or a private PyPI, default memory limits, package install timeouts, the time limit on task runs, sending email notifications through an SMTP mail server, or posting announcements above every page.
 ---
 
 # Configure the server
@@ -109,6 +109,7 @@ max_bundle_size = "100mb"
 
 - A cleanup runs daily at 05:00 UTC and removes old bundles past either limit.
 - The latest successful deployment is always kept.
+- When an item has more than `max_deployments`, its failed deployments are deleted before any that worked.
 - `max_deployments` defaults to `5`, and `max_age_days` has no default.
 - An item's own `[retention]` can only make these stricter.
 - `max_bundle_size` is the largest bundle a deploy can upload, server-wide only, and defaults to `"100mb"`.
@@ -185,6 +186,21 @@ python = ["https://pypi.internal.example.com/simple", "https://pypi.org/simple"]
 R repository names are uppercase letters and underscores.
 Python indexes are searched in order.
 Ricochet has no setting for extra Julia package sources.
+
+## Announcements
+
+Admins post a banner above every page under **Server Settings > Announcements**.
+It is set in the web UI, not in `ricochet-config.toml`, and everyone who opens Ricochet sees it, signed in or not.
+
+Each announcement has:
+
+- A title of up to 120 characters and a Markdown message of up to 1,000.
+- A type: **Informative**, **Warning**, or **Danger**.
+- An optional action button, with a label of up to 40 characters and a link that starts with `https://`, `http://`, `mailto:`, or `/`.
+- An optional start and end time. Leave both blank to show it until it is deleted.
+- A **Dismissible** setting that lets viewers close it.
+
+Open pages pick up a new announcement, or one whose time frame starts or ends, without a reload.
 
 ## License
 

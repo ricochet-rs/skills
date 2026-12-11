@@ -1,6 +1,6 @@
 ---
 name: ricochet-user-auth
-description: Use for questions about authenticating users or finding out who is signed in to a deployed app, such as how to authenticate a Shiny app, get the current user's name or email, show per-user data, or restrict pages by group or role, in Shiny, Plumber, plumber2, FastAPI, Flask, Streamlit, Dash, Shiny for Python, Genie, or HTTP.jl.
+description: Use for questions about authenticating users or finding out who is signed in to a deployed app, such as how to authenticate a Shiny app, get the current user's name or email, show per-user data, restrict pages by group or role, or add sign-in and sign-out links, in Shiny, Plumber, plumber2, FastAPI, Flask, Streamlit, Dash, Shiny for Python, Genie, or HTTP.jl.
 ---
 
 # Identify the signed-in user
@@ -87,3 +87,32 @@ To control who can open the app at all, use `access_type` and collaborators in R
 
 Key stored data by `sub`, never by `name` or `email`, which can change.
 Write it to SQLite or files under `persistent/` so it survives redeploys.
+
+## Sign-in and sign-out links
+
+An app can sign viewers in and out through your identity provider without showing the Ricochet UI.
+Show a sign-in link when the request has no `X-Ricochet-User` header, and a sign-out link when it has one.
+Sign-in links are only useful on an item with `access_type = "external"`, because private and internal items sign viewers in before they reach the app.
+
+| Link | URL |
+| --- | --- |
+| Sign in | `{RICOCHET_URL}/app/{slug}/signin?next={path}` |
+| Sign out | `{RICOCHET_URL}/logout?next={path}` |
+
+Build both from the environment, and use the item ID when the item has no slug:
+
+```python
+import os
+from urllib.parse import quote
+
+slug = os.environ.get("RICOCHET_CONTENT_SLUG") or os.environ["RICOCHET_CONTENT_ID"]
+app_path = f"/app/{slug}"
+next_path = quote(app_path, safe="")
+sign_in_url = f"{os.environ['RICOCHET_URL']}{app_path}/signin?next={next_path}"
+sign_out_url = f"{os.environ['RICOCHET_URL']}/logout?next={next_path}"
+```
+
+In R, encode with `URLencode(app_path, reserved = TRUE)`, and in Julia with `HTTP.escapeuri(app_path)`.
+
+- `next` must be a URL-encoded path on the same server, such as the app's own path. Ricochet ignores anything else and sends the viewer to its home page.
+- Sign-out ends only the Ricochet session, not the identity provider's, and only from links on pages the Ricochet server serves.
