@@ -1,23 +1,12 @@
 # Ricochet Skills
 
-Agent skills that deploy and run your R, Julia, and Python work on [ricochet](https://ricochet.rs), for pi, Claude Code, and Codex.
+Agent skills that deploy and run your R, Julia, and Python work on [ricochet](https://ricochet.rs), for [Claude Code](https://claude.com/product/claude-code), [Codex](https://chatgpt.com/codex), and [pi](https://docs.pi.dev/latest/skills).
 
 Use natural langauge to connect to a `ricochet` server, deploy an application, trigger a script via REST API, and more.
 
 ## Install
 
-In pi, install the repository as one package:
-
-```bash
-pi install git:github.com/ricochet-rs/skills@main
-```
-
-Pi reads the package on the next start or after `/reload`, and loads every skill listed below as a `/skill:<name>` command, such as `/skill:ricochet-cli` and `/skill:ricochet-install`.
-Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/ricochet-rs/skills`.
-
-The plugin split below applies only to Claude Code and Codex; pi loads both skill sets from the same package.
-
-In Claude Code:
+### Claude Code:
 
 ```bash
 /plugin marketplace add ricochet-rs/skills
@@ -25,7 +14,7 @@ In Claude Code:
 /plugin install ricochet-admin@ricochet-rs
 ```
 
-In Codex:
+### Codex:
 
 ```bash
 codex plugin marketplace add ricochet-rs/skills
@@ -41,6 +30,19 @@ Then install **Ricochet** or **Ricochet Admin** from the Codex plugins directory
 | `ricochet-admin` | Server administrators          | Installing, configuring, securing, and monitoring a self-hosted Ricochet server                     |
 
 Use `ricochet` if you are a user of a ricochet server and `ricochet-admin` if you want to install or maintain a ricochet server.
+
+### Pi
+
+In pi, install the repository as one package:
+
+```bash
+pi install git:github.com/ricochet-rs/skills@main
+```
+
+Pi reads the package on the next start or after `/reload`, and loads every skill listed below as a `/skill:<name>` command, such as `/skill:ricochet-cli` and `/skill:ricochet-install`.
+Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/ricochet-rs/skills`.
+
+The plugin split below applies only to Claude Code and Codex; pi loads both skill sets from the same package.
 
 ## Create an instance
 
