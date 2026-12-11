@@ -6,6 +6,9 @@ Put it in the deployed directory, beside the package lockfile.
 Only `[content]` and `[language]` are required.
 Some tables are rejected for the wrong kind of content.
 
+The first deploy creates the item with these settings.
+After that, settings change through `ricochet app settings update` or the web UI, so fetch the server's copy with `ricochet app toml` before editing this file.
+
 ## `[content]`
 
 | Key | Type | Required | Notes |
