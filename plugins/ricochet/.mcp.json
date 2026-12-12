@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "ricochet": {
-      "type": "stdio",
-      "command": "ricochet",
-      "args": ["mcp"]
-    }
-  }
-}

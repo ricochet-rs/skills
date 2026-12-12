@@ -30,13 +30,27 @@ On Ricochet Cloud, the server address is the instance address, such as `https://
 
 ## `ricochet mcp`
 
-The `ricochet` plugin for Claude Code and Codex, and the pi package, start `ricochet mcp` for you.
+The `ricochet` plugin for Codex and the pi package start `ricochet mcp` for you.
+In Claude Code, add it yourself, as the next section shows.
 It needs CLI 1.5.0 or later, so update an older CLI as the `ricochet-cli` skill describes.
 Sign in once with the CLI first, as the `ricochet-cli` skill describes:
 
 ```sh
 ricochet login
 ```
+
+### Add it to Claude Code
+
+When the user wants Claude Code to see their Ricochet items and no `ricochet` MCP server is connected, ask, then add it for every project:
+
+```sh
+claude mcp add --scope user ricochet -- ricochet mcp
+```
+
+Tell the user to restart Claude Code, or run `/mcp`, so the tools appear.
+Check that it connected with `claude mcp list`.
+
+### Codex and pi
 
 In Codex, turn the plugin's server on or off and set how its tools are approved in the Codex config:
 
@@ -54,11 +68,7 @@ To add it to pi without the package:
 pi mcp add ricochet -- ricochet mcp
 ```
 
-To add it to Claude Code without the plugin:
-
-```sh
-claude mcp add ricochet -- ricochet mcp
-```
+### What it offers
 
 At startup, `ricochet mcp` connects to the default server's `/api/v0/mcp` with the saved API key and offers the server's tools.
 To use another saved server, start it with `ricochet mcp --server <SERVER>`, or set `RICOCHET_SERVER`.

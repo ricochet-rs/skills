@@ -117,7 +117,8 @@ On failure it is `{"event":"error",...}` with a `kind` of `project`, `auth`, `ne
 Pass `--debug` to show the request and response when a command fails.
 
 `ricochet mcp` serves the CLI as an MCP server over stdio, with `preview_bundle` and `deploy` tools plus the server's own tools.
-The `ricochet` plugin starts it in Claude Code and Codex, the pi package starts it in pi, and the `ricochet-mcp` skill covers setting it up.
+The `ricochet` plugin starts it in Codex, and the pi package starts it in pi.
+In Claude Code, the `ricochet-mcp` skill adds it with `claude mcp add`.
 
 ## Connect to a server
 
