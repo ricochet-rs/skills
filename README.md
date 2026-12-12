@@ -1,6 +1,27 @@
-# Ricochet Skills
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" width="128" height="128" alt="The ricochet skills logo, a bunny in front of a gear">
+  </picture>
+</p>
 
-Agent skills that deploy and run your R, Julia, and Python work on [ricochet](https://ricochet.rs), for [Claude Code](https://claude.com/product/claude-code), [Codex](https://chatgpt.com/codex), and [pi](https://docs.pi.dev/latest/skills).
+<h1 align="center">ricochet agent skills</h1>
+
+<p align="center">
+  Deploy and run your R, Julia, and Python work on ricochet from Claude Code, Codex, and pi.
+</p>
+
+<p align="center">
+  <a href="https://docs.ricochet.rs">Docs</a>
+  ·
+  <a href="https://ricochet.rs">Website</a>
+  ·
+  <a href="#install">Install</a>
+  ·
+  <a href="#skills">Skills</a>
+</p>
+
+---
 
 Use natural langauge to connect to a `ricochet` server, deploy an application, trigger a script via REST API, and more.
 
@@ -26,14 +47,23 @@ Then install **ricochet** or **ricochet Admin** from the Codex plugins directory
 
 ### MCP server
 
-The `ricochet` plugin for Claude Code and Codex, and the pi package, start `ricochet mcp`, the CLI's MCP server, so your assistant can list your items and deploy projects.
-It uses the server you signed in to with the CLI, so sign in once before you start your assistant:
+The `ricochet` plugin starts an **MCP** server via the CLI command `ricochet mcp` for Codex and pi.
+The MCP server uses your credentials that are saved from the CLI.
+
+Login before you start your session
 
 ```bash
+# add a server if you haven't already (this becomes the default)
+ricochet server add {name} {url}
 ricochet login
 ```
 
-Listing items needs Ricochet 0.25 or later on the server.
+Using Claude Code, we recommend adding the MCP server user wide:
+
+```bash
+claude mcp add --scope user ricochet -- ricochet mcp
+```
+
 If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you, after asking first.
 On macOS it uses the `ricochet` formula from the [`ricochet-rs/homebrew-tap`](https://github.com/ricochet-rs/homebrew-tap) Homebrew tap.
 On Linux and Windows it downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases) and checks its SHA-256.
@@ -80,7 +110,7 @@ You need a ricochet instance to deploy to:
 - "Why did my last deployment fail?"
 - "Connect Claude Desktop to our Ricochet server."
 
-**Build for Ricochet**
+**Build for ricochet**
 
 - "Show the signed-in user's name in this app."
 - "Keep my DuckDB database across deployments."
@@ -98,18 +128,18 @@ You need a ricochet instance to deploy to:
 
 ### `ricochet`
 
-| Skill                      | Use it to                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| `ricochet-cli`             | Install the CLI, sign in, write `_ricochet.toml`, deploy, and manage content  |
-| `ricochet-apps`            | Choose the content type and make an app, report, or script work once deployed |
-| `ricochet-user-auth`       | Identify the signed-in user and restrict access by group or role              |
-| `ricochet-scheduling`      | Run scripts, reports, and notebooks on a schedule                             |
-| `ricochet-automation`      | Run tasks from webhooks, CI, or other tasks                                   |
-| `ricochet-rest-api`        | Call Ricochet from code with an API key                                       |
-| `ricochet-scaling`         | Set instance counts and connection limits for apps                            |
-| `ricochet-resources`       | Set CPU and memory for apps and tasks                                         |
-| `ricochet-package-repos`   | Choose where R and Python packages install from                               |
-| `ricochet-troubleshooting` | Find out why a deployment, app, or task failed                                |
+| Skill                      | Use it to                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| `ricochet-cli`             | Install the CLI, sign in, write `_ricochet.toml`, deploy, and manage content   |
+| `ricochet-apps`            | Choose the content type and make an app, report, or script work once deployed  |
+| `ricochet-user-auth`       | Identify the signed-in user and restrict access by group or role               |
+| `ricochet-scheduling`      | Run scripts, reports, and notebooks on a schedule                              |
+| `ricochet-automation`      | Run tasks from webhooks, CI, or other tasks                                    |
+| `ricochet-rest-api`        | Call Ricochet from code with an API key                                        |
+| `ricochet-scaling`         | Set instance counts and connection limits for apps                             |
+| `ricochet-resources`       | Set CPU and memory for apps and tasks                                          |
+| `ricochet-package-repos`   | Choose where R and Python packages install from                                |
+| `ricochet-troubleshooting` | Find out why a deployment, app, or task failed                                 |
 | `ricochet-mcp`             | Connect Claude, ChatGPT, Cursor, or another assistant to Ricochet's MCP server |
 
 ### `ricochet-admin`
@@ -140,7 +170,6 @@ plugins/
 │   ├── plugin.json                 Codex manifest
 │   ├── .claude-plugin/plugin.json  Claude Code manifest
 │   ├── mcp.json                    Starts `ricochet mcp` in Codex
-│   ├── .mcp.json                   Starts `ricochet mcp` in Claude Code
 │   ├── skills/
 │   └── evals/
 └── ricochet-admin/

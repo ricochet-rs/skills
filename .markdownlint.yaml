@@ -1,0 +1,13 @@
+# MD033/no-inline-html - Inline HTML
+MD033:
+  # h1, picture and source carry the README's centered header.
+  allowed_elements: [details, summary, img, a, br, p, h1, picture, source]
+
+# MD035/hr-style - Horizontal rule style
+MD035:
+  style: '---'
+
+# MD041/first-line-heading/first-line-h1 - First line in a file should be a top-level heading
+MD041:
+  # The README opens with its centered logo
+  allow_preamble: true
