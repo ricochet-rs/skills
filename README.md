@@ -34,6 +34,9 @@ ricochet login
 ```
 
 Listing items needs Ricochet 0.25 or later on the server.
+If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you, after asking first.
+On macOS it uses the `ricochet` formula from the [`ricochet-rs/homebrew-tap`](https://github.com/ricochet-rs/homebrew-tap) Homebrew tap.
+On Linux and Windows it downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases) and checks its SHA-256.
 To connect another assistant, see [AI Assistants](https://docs.ricochet.rs/latest/user/managing-content/5-ai-assistants/) or ask the `ricochet-mcp` skill.
 
 ## Plugins
@@ -120,6 +123,10 @@ You need a ricochet instance to deploy to:
 | `ricochet-monitoring`             | Set up metrics, traces, logs, and the audit log                                             |
 | `ricochet-licensing`              | Compare editions and add a license                                                          |
 | `ricochet-server-troubleshooting` | Fix startup, sign-in, and deployment problems                                               |
+
+`ricochet-install` downloads the server packages from `dl.ricochet.rs`, pinned to a version and SHA-256 listed in [releases.json](https://ricochet.rs/releases.json).
+It pins the `reg.ricochet.rs/ricochet/ricochet-server` image by digest, and the `ghcr.io/ricochet-rs/ricochet-helm` chart by version.
+Renovate keeps these pins current.
 
 ## Repository layout
 

@@ -17,7 +17,7 @@ For CLI error messages, see the error table in the `ricochet-cli` skill.
 | App startup and runtime output | The app's **Logs** tab in the web UI. No CLI command finds these logs, so ask the user to open the tab, or to give you a log ID for `ricochet log <LOG_ID>`. |
 
 `ricochet app deployment list <ID>` and `ricochet task deployment list <ID>` show each deployment's ID and status.
-`ricochet log` needs CLI 1.5.0 or newer, so run `ricochet self update` when the command is missing.
+`ricochet log` needs CLI 1.5.0 or newer, so update the CLI as the `ricochet-cli` skill describes when the command is missing.
 `-n all` prints every line instead of keeping only the latest on screen.
 Logs show times in the time zone set on the user's profile page, while cron schedules always use UTC.
 

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>ricochet-rs/renovate-config"],
+  "customDatasources": {
+    "ricochet-server-linux-x86_64-deb": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.x86_64.deb}}"]
+    },
+    "ricochet-server-linux-aarch64-deb": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.aarch64.deb}}"]
+    },
+    "ricochet-server-linux-x86_64-rpm": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.x86_64.rpm}}"]
+    },
+    "ricochet-server-linux-aarch64-rpm": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.aarch64.rpm}}"]
+    },
+    "ricochet-server-linux-x86_64-tar": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.x86_64.tar}}"]
+    },
+    "ricochet-server-linux-aarch64-tar": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.aarch64.tar}}"]
+    },
+    "ricochet-server-macos-aarch64-tar": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.macos.aarch64.tar}}"]
+    },
+    "ricochet-server-windows-x86_64-zip": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.windows.x86_64.zip}}"]
+    },
+    "ricochet-server-windows-aarch64-zip": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
+      "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.windows.aarch64.zip}}"]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "ricochet CLI builds pinned in the ricochet-cli skill",
+      "managerFilePatterns": ["/^plugins/ricochet/skills/ricochet-cli/SKILL\\.md$/"],
+      "matchStrings": [
+        "\\| (?<depName>(?:linux|windows)-[a-z0-9_]+) \\| `[^`]+` \\| (?<currentValue>[0-9.]+) \\| `(?<currentDigest>[0-9a-f]{64})` \\|"
+      ],
+      "datasourceTemplate": "github-release-attachments",
+      "packageNameTemplate": "ricochet-rs/cli",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Ricochet server builds pinned in the ricochet-install skill, read from releases.json",
+      "managerFilePatterns": ["/^plugins/ricochet-admin/skills/ricochet-install/references/host\\.md$/"],
+      "matchStrings": [
+        "\\| (?<depName>(?:linux|macos|windows)-[a-z0-9_]+-(?:deb|rpm|tar|zip)) \\| `[^`]+` \\| (?<currentValue>[0-9.]+) \\| `(?<currentDigest>[0-9a-f]{64})` \\|"
+      ],
+      "datasourceTemplate": "custom.ricochet-server-{{{depName}}}"
+    },
+    {
+      "customType": "regex",
+      "description": "Ricochet server image pinned in the ricochet-install skill",
+      "managerFilePatterns": ["/^plugins/ricochet-admin/skills/ricochet-install/references/container\\.md$/"],
+      "matchStrings": [
+        "reg\\.ricochet\\.rs/ricochet/ricochet-server:(?<currentValue>[0-9.]+-(?:ubuntu|alpine))@(?<currentDigest>sha256:[0-9a-f]{64})"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "reg.ricochet.rs/ricochet/ricochet-server",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Ricochet Helm chart pinned in the ricochet-install skill",
+      "managerFilePatterns": ["/^plugins/ricochet-admin/skills/ricochet-install/references/kubernetes\\.md$/"],
+      "matchStrings": [
+        "oci://ghcr\\.io/ricochet-rs/ricochet-helm --version (?<currentValue>[0-9.]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/ricochet-rs/ricochet-helm"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Move every CLI build in one PR",
+      "matchFileNames": ["plugins/ricochet/skills/ricochet-cli/SKILL.md"],
+      "groupName": "ricochet CLI"
+    },
+    {
+      "description": "Move the server builds, image, and chart in one PR",
+      "matchFileNames": ["plugins/ricochet-admin/skills/ricochet-install/references/*.md"],
+      "groupName": "ricochet server"
+    }
+  ]
+}
