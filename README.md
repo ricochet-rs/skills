@@ -85,7 +85,7 @@ You will need a ricochet server to deploy to.
 
 - **Public demo server**: [try.ricochet.rs](https://try.ricochet.rs)
 - Create a cloud instance (30 day free trial) on [cloud.ricochet.rs](https://cloud.ricochet.rs)
-- Self-host the free [Community Edition] see the install docs: [docs.ricochet.rs](https://docs.ricochet.rs).
+- Self-host the free [Community Edition](https://docs.ricochet.rs/latest/admin/pricing/5-community-edition/) see the install docs: [docs.ricochet.rs](https://docs.ricochet.rs).
 - Or purchase a license from [ricochet.rs/pricing](https://ricochet.rs/pricing).
 
 ## Examples
