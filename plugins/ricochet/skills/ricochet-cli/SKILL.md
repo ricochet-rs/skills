@@ -14,12 +14,7 @@ Run `ricochet <COMMAND> --help` for every flag.
 
 Ask the user before installing, because it downloads and runs a program.
 
-On macOS, install it with Homebrew from the `ricochet-rs/homebrew-tap` tap:
-
-```sh
-brew tap ricochet-rs/homebrew-tap
-brew install ricochet
-```
+On macOS, send the user to the [CLI install instructions](https://docs.ricochet.rs/latest/user/deployment/1-ricochet-cli/).
 
 On Linux, WSL, or Windows, download the build from `https://github.com/ricochet-rs/cli/releases/download/v<version>/<file>`, using the version, file, and SHA-256 from this table.
 Check the SHA-256 before extracting, and stop if it does not match.
@@ -115,10 +110,6 @@ The last line is `{"event":"done",...}` with the item `id` and, for a local depl
 On failure it is `{"event":"error",...}` with a `kind` of `project`, `auth`, `network`, `rejected`, or `server`.
 
 Pass `--debug` to show the request and response when a command fails.
-
-`ricochet mcp` serves the CLI as an MCP server over stdio, with `preview_bundle` and `deploy` tools plus the server's own tools.
-The `ricochet` plugin starts it in Codex, and the pi package starts it in pi.
-In Claude Code, the `ricochet-mcp` skill adds it with `claude mcp add`.
 
 ## Connect to a server
 
@@ -341,5 +332,5 @@ secrets = [
 
 ## Keep the CLI current
 
-When the CLI is too old for a command, install the version pinned above the same way, or run `brew upgrade ricochet` on macOS.
+When the CLI is too old for a command, install the version pinned above the same way, or on macOS, send the user to the CLI install instructions.
 Update checks are off when `CI` or `RICOCHET_NO_UPDATE_CHECK` is set, when `skip_update_check` is true in the config, or for Homebrew installs.

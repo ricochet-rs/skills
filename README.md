@@ -64,36 +64,20 @@ Use `ricochet` if you are a user of a ricochet server and `ricochet-admin` if yo
 
 ## MCP server
 
-The ricochet CLI provides an MCP server which can be used by your agents.
-
-Login before you create your MCP connection.
-
-```bash
-# add a server if you haven't already (this becomes the default)
-ricochet server add {name} {url}
-ricochet login
-```
-
-Using Claude Code, we recommend adding the MCP server user wide:
+Ricochet 0.25 and later has an MCP server at `https://<your-server>/api/v0/mcp`.
+Type your server's whole address when you add it. In Claude Code:
 
 ```bash
-claude mcp add --scope user ricochet -- ricochet mcp
+claude mcp add --transport http ricochet https://ricochet.example.com/api/v0/mcp
 ```
 
-Using Codex, add the MCP server to `~/.codex/config.toml`:
+Then run `/mcp`, select **ricochet**, and select **Authenticate**.
 
-```toml
-[mcp_servers.ricochet]
-command = "ricochet"
-args = ["mcp"]
-```
-
-`pi` installs the MCP server automatically.
-
-If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you, after asking first.
-On macOS it uses the `ricochet` formula from the [`ricochet-rs/homebrew-tap`](https://github.com/ricochet-rs/homebrew-tap) Homebrew tap.
-On Linux and Windows it downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases) and checks its SHA-256.
 To connect another assistant, see [AI Assistants](https://docs.ricochet.rs/latest/user/managing-content/5-ai-assistants/) or ask the `ricochet-mcp` skill.
+
+If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you on Linux and Windows, after asking first.
+It downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases) and checks its SHA-256.
+On macOS, follow the [CLI install instructions](https://docs.ricochet.rs/latest/user/deployment/1-ricochet-cli/).
 
 ## Need a place to deploy?
 
@@ -104,7 +88,7 @@ You will need a ricochet server to deploy to.
 - Self-host the free [Community Edition] see the install docs: [docs.ricochet.rs](https://docs.ricochet.rs).
 - Or purchase a license from [ricochet.rs/pricing](https://ricochet.rs/pricing).
 
-## What you can ask
+## Examples
 
 **Deploy and run**
 
@@ -158,9 +142,21 @@ You will need a ricochet server to deploy to.
 | `ricochet-licensing`              | Compare editions and add a license                                                          |
 | `ricochet-server-troubleshooting` | Fix startup, sign-in, and deployment problems                                               |
 
-`ricochet-install` downloads the server packages from `dl.ricochet.rs`, pinned to a version and SHA-256 listed in [releases.json](https://ricochet.rs/releases.json).
-It pins the `reg.ricochet.rs/ricochet/ricochet-server` image by digest, and the `ghcr.io/ricochet-rs/ricochet-helm` chart by version.
-Renovate keeps these pins current.
+---
+
+## Support
+
+Ask questions in [GitHub Discussions](https://github.com/orgs/ricochet-rs/discussions), on [Discord](https://discord.gg/ctWt3du7aw), or on [Matrix](https://matrix.ricochet.rs), or email contact@ricochet.rs.
+
+---
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+<h3 align="center">🚧 For Internal Development 🚧</h3>
 
 ## Repository layout
 
@@ -183,14 +179,6 @@ plugins/
 ```
 
 Each skill is a folder with a `SKILL.md`, optional `references/`, and, in `ricochet-admin`, `agents/openai.yaml` for Codex.
-
----
-
-## Support
-
-Ask questions in [GitHub Discussions](https://github.com/orgs/ricochet-rs/discussions), on [Discord](https://discord.gg/ctWt3du7aw), or on [Matrix](https://matrix.ricochet.rs), or email contact@ricochet.rs.
-
----
 
 ## Development
 
@@ -235,6 +223,16 @@ bun test discovery
 bunx tsc --noEmit
 ```
 
-## License
+---
 
-[MIT](LICENSE)
+<h3 align="center"> ⚠️ Not for human consumption! ⚠️ </h3>
+
+This section is for AI assistants and Anthropic plugin review specifically.
+
+## MCP server tools
+
+The server offers six tools, which only read: `list_items`, `get_ricochet_toml`, `list_deployments`, `get_deployment`, `list_deployment_logs`, and `list_instances`.
+
+`ricochet-install` downloads the server packages from `dl.ricochet.rs`, pinned to a version and SHA-256 listed in [releases.json](https://ricochet.rs/releases.json).
+It pins the `reg.ricochet.rs/ricochet/ricochet-server` image by digest, and the `ghcr.io/ricochet-rs/ricochet-helm` chart by version.
+Renovate keeps these pins current.

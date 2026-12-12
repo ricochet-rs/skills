@@ -10,22 +10,13 @@ Prefer the `ricochet` CLI when a shell is available, because it handles authenti
 
 Use the API from code that runs without the CLI: another app, a scheduled job, or a CI step.
 
-## Read the API docs first
+## API reference
 
-Before calling an endpoint, read the API reference on the server the code targets:
-
-```text
-https://<server>/api/docs
-```
-
-It lists every endpoint, request body, response, status code, and required scope for that server's version, and needs no sign-in.
-The full OpenAPI specification is in the page's HTML, so fetch the page to get the complete reference.
-
-When no server is known yet, use [try.ricochet.rs/api/docs](https://try.ricochet.rs/api/docs).
-Another server can run a different version, so check its own docs before relying on an endpoint.
+Each server documents its API at `https://<server>/api/docs`, with every endpoint, request body, response, status code, and required scope for that server's version.
+When the user needs an endpoint this skill does not cover, point them to their server's page, or to [try.ricochet.rs/api/docs](https://try.ricochet.rs/api/docs) when no server is known yet.
+Servers can run different versions, so an endpoint on one may be missing on another.
 
 Never guess a path, field, or request body.
-If the docs do not list it, the server does not support it.
 
 ## Authenticate
 

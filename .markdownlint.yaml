@@ -1,7 +1,7 @@
 # MD033/no-inline-html - Inline HTML
 MD033:
-  # h1, picture and source carry the README's centered header.
-  allowed_elements: [details, summary, img, a, br, p, h1, picture, source]
+  # h1, h3, picture and source carry the README's centered header and section banners.
+  allowed_elements: [details, summary, img, a, br, p, h1, h3, picture, source]
 
 # MD035/hr-style - Horizontal rule style
 MD035:
