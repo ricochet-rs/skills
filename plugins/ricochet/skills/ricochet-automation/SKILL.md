@@ -15,18 +15,15 @@ Create one on the server's **Credentials** page with only the scopes the job nee
 
 ## Run or redeploy from a build pipeline
 
-Store the key as a CI secret, then sign in with `ricochet login --api-key` before running the CLI.
-Fill in the version and SHA-256 of the `linux-x86_64` build from the install table in the `ricochet-cli` skill:
+Install the CLI in the job from the pinned `linux-x86_64` build, as the `ricochet-cli` skill describes.
+Store the key as a CI secret, then sign in with `ricochet login --api-key` before running the CLI:
 
 ```yaml
 # GitHub Actions
 - name: Refresh the report
   run: |
-    curl -fLO https://github.com/ricochet-rs/cli/releases/download/v<version>/ricochet-<version>-linux-x86_64.tar.gz
-    echo "<sha256>  ricochet-<version>-linux-x86_64.tar.gz" | sha256sum -c -
-    tar -xzf ricochet-<version>-linux-x86_64.tar.gz
-    ./ricochet-<version>-linux-x86_64 login -S https://ricochet.example.com --api-key "${{ secrets.RICOCHET_API_KEY }}" --no-browser
-    ./ricochet-<version>-linux-x86_64 task invoke 01H... --wait
+    ricochet login -S https://ricochet.example.com --api-key "${{ secrets.RICOCHET_API_KEY }}" --no-browser
+    ricochet task invoke 01H... --wait
 ```
 
 `--wait` exits non-zero when the run fails, which fails the CI job.
