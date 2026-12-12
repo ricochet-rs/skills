@@ -9,8 +9,10 @@ To run Ricochet on the host and each app in its own container, use the container
 
 ## Docker
 
+These examples pin the Ubuntu image to its digest.
+For Alpine, use `reg.ricochet.rs/ricochet/ricochet-server:0.27.0-alpine@sha256:4c95998c2fcc0a2c8a3e28ff2c1c0007dea2d81a7622db66153a9c023914c5f7`.
+
 ```sh
-VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
 docker volume create ricochet-data
 docker run -d \
   --name ricochet-server \
@@ -22,7 +24,7 @@ docker run -d \
   --cap-add=SYS_ADMIN --cap-add=SETUID --cap-add=SETGID --cap-add=DAC_OVERRIDE \
   --security-opt seccomp=unconfined \
   --security-opt systempaths=unconfined \
-  reg.ricochet.rs/ricochet/ricochet-server:${VERSION#v}-ubuntu
+  reg.ricochet.rs/ricochet/ricochet-server:0.27.0-ubuntu@sha256:70f19711cff732db7421174c7613f488f17003afbb4f20a19c0b0cf59c570e56
 ```
 
 ## Docker Compose
@@ -30,7 +32,7 @@ docker run -d \
 ```yaml
 services:
   ricochet-server:
-    image: reg.ricochet.rs/ricochet/ricochet-server:<version>-ubuntu
+    image: reg.ricochet.rs/ricochet/ricochet-server:0.27.0-ubuntu@sha256:70f19711cff732db7421174c7613f488f17003afbb4f20a19c0b0cf59c570e56
     user: "0"
     ports:
       - "6188:6188"
@@ -71,7 +73,7 @@ Docker fills an empty named volume from the image, which copies in the bundled `
 To use a host directory instead, copy the image's data into it first:
 
 ```sh
-docker create --name ricochet-init reg.ricochet.rs/ricochet/ricochet-server:${VERSION#v}-ubuntu
+docker create --name ricochet-init reg.ricochet.rs/ricochet/ricochet-server:0.27.0-ubuntu@sha256:70f19711cff732db7421174c7613f488f17003afbb4f20a19c0b0cf59c570e56
 docker cp ricochet-init:/var/lib/ricochet/data/. /srv/ricochet/
 docker rm ricochet-init
 ```

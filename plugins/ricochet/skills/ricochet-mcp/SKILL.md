@@ -31,7 +31,7 @@ On Ricochet Cloud, the server address is the instance address, such as `https://
 ## `ricochet mcp`
 
 The `ricochet` plugin for Claude Code and Codex, and the pi package, start `ricochet mcp` for you.
-It needs CLI 1.5.0 or later, so run `ricochet self update` on an older CLI.
+It needs CLI 1.5.0 or later, so update an older CLI as the `ricochet-cli` skill describes.
 Sign in once with the CLI first, as the `ricochet-cli` skill describes:
 
 ```sh
@@ -131,7 +131,7 @@ The app is signed out at once and must ask again before it can use Ricochet.
 
 | Error | Fix |
 | --- | --- |
-| The `ricochet` MCP server fails to start | Install the CLI, or update it to 1.5.0 or later with `ricochet self update`, as the `ricochet-cli` skill describes. |
+| The `ricochet` MCP server fails to start | Install the CLI, or update it to 1.5.0 or later, as the `ricochet-cli` skill describes. |
 | `serving local tools only` with `no API key configured` | Run `ricochet login`, then restart the assistant. |
 | `serving local tools only` with any other reason | Check that the server runs Ricochet 0.25 or later and answers at its address, then restart the assistant. |
 | `This app is not registered with this server` | Remove the connection in the assistant and add it again. |

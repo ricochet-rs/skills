@@ -12,35 +12,44 @@ Run `ricochet <COMMAND> --help` for every flag.
 
 ## Install the CLI
 
-Run `ricochet --version` first, and install only when it is missing.
-Ask the user before installing, because the installer downloads and runs a script.
+Ask the user before installing, because it downloads and runs a program.
+
+On macOS, install it with Homebrew from the `ricochet-rs/homebrew-tap` tap:
 
 ```sh
-# macOS, Linux, Git Bash, or WSL
-curl -fsSL https://raw.githubusercontent.com/ricochet-rs/cli/main/install.sh | sh
-
-# macOS with Homebrew
 brew tap ricochet-rs/homebrew-tap
 brew install ricochet
 ```
 
-```powershell
-# Windows PowerShell
-curl.exe -fsSL https://raw.githubusercontent.com/ricochet-rs/cli/main/install.ps1 -o install.ps1; .\install.ps1; Remove-Item install.ps1
-```
+On Linux, WSL, or Windows, download the build from `https://github.com/ricochet-rs/cli/releases/download/v<version>/<file>`, using the version, file, and SHA-256 from this table.
+Check the SHA-256 before extracting, and stop if it does not match.
 
-`install.sh` installs to `~/.local/bin`, `$HOME/bin` under Git Bash, or `/usr/local/bin` as root.
-`install.ps1` installs to `$HOME\bin` and adds it to the user `PATH`.
-
-The current shell may not find `ricochet` yet.
-Call it by the full path the installer prints, and tell the user how to add that directory to `PATH`.
-
-Set `RICOCHET_VERSION` to pin a release, or `RICOCHET_INSTALL_DIR` to choose the directory.
-In the `sh` pipeline, put the variable before `sh`:
+| Build | File | Version | SHA-256 |
+| --- | --- | --- | --- |
+| linux-x86_64 | `ricochet-<version>-linux-x86_64.tar.gz` | 1.5.0 | `119bad57aa10571693931a6fa4641c4ea94dd262fe4da51cf7c83af0cd34f59a` |
+| linux-aarch64 | `ricochet-<version>-linux-aarch64.tar.gz` | 1.5.0 | `2617562a63c6f48f8043fd835bc9e7365a4a179c65a497b93639df51a1824bb4` |
+| windows-x86_64 | `ricochet-<version>-windows-x86_64.exe.tar.gz` | 1.5.0 | `07c26938ae251c6a4ab47fc2010f0b5eb096e6e883b2be7db3a5ab857637fa4e` |
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ricochet-rs/cli/main/install.sh | RICOCHET_INSTALL_DIR="$HOME/bin" sh
+# Linux and WSL
+curl -fLO https://github.com/ricochet-rs/cli/releases/download/v<version>/<file>
+echo "<sha256>  <file>" | sha256sum -c -
+tar -xzf <file>
+mkdir -p ~/.local/bin
+mv ricochet-<version>-linux-<arch> ~/.local/bin/ricochet
 ```
+
+```powershell
+# Windows PowerShell
+curl.exe -fLO https://github.com/ricochet-rs/cli/releases/download/v<version>/<file>
+if ((Get-FileHash <file> -Algorithm SHA256).Hash -ne "<sha256>") { throw "Checksum does not match" }
+tar -xzf <file>
+New-Item -ItemType Directory -Force "$HOME\bin" | Out-Null
+Move-Item ricochet-<version>-windows-x86_64.exe "$HOME\bin\ricochet.exe" -Force
+```
+
+The current shell may not find `ricochet` yet.
+Call it by its full path, and tell the user how to add `~/.local/bin` or `$HOME\bin` to `PATH`.
 
 ## Get a server
 
@@ -332,9 +341,5 @@ secrets = [
 
 ## Keep the CLI current
 
-```sh
-ricochet self update --dry-run
-ricochet self update
-```
-
+When the CLI is too old for a command, install the version pinned above the same way, or run `brew upgrade ricochet` on macOS.
 Update checks are off when `CI` or `RICOCHET_NO_UPDATE_CHECK` is set, when `skip_update_check` is true in the config, or for Homebrew installs.

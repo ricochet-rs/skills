@@ -100,7 +100,8 @@ For a sender that cannot sign, put a long random token in the URL and compare it
 
 ## Run or redeploy from a build pipeline
 
-The CLI reads the server and key from the environment, so a CI step needs no login:
+The CLI reads the server and key from the environment, so a CI step needs no login.
+Fill in the version and SHA-256 of the `linux-x86_64` build from the install table in the `ricochet-cli` skill:
 
 ```yaml
 # GitHub Actions
@@ -109,8 +110,10 @@ The CLI reads the server and key from the environment, so a CI step needs no log
     RICOCHET_SERVER: https://ricochet.example.com
     RICOCHET_API_KEY: ${{ secrets.RICOCHET_API_KEY }}
   run: |
-    curl -fsSL https://raw.githubusercontent.com/ricochet-rs/cli/main/install.sh | sh
-    ~/.local/bin/ricochet task invoke 01H... --wait
+    curl -fLO https://github.com/ricochet-rs/cli/releases/download/v<version>/ricochet-<version>-linux-x86_64.tar.gz
+    echo "<sha256>  ricochet-<version>-linux-x86_64.tar.gz" | sha256sum -c -
+    tar -xzf ricochet-<version>-linux-x86_64.tar.gz
+    ./ricochet-<version>-linux-x86_64 task invoke 01H... --wait
 ```
 
 `--wait` exits non-zero when the run fails, which fails the CI job.

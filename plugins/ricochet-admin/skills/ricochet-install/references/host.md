@@ -10,22 +10,49 @@
 | macOS | Apple Silicon | `.tar.gz` standalone binary |
 | Windows | x86_64, arm64 | `.zip` standalone binary |
 
+## Download
+
+Download the build for the system from `https://dl.ricochet.rs/ricochet-server/<version>/<file>`, using the version, file, and SHA-256 from this table.
+Check the SHA-256 before installing, and stop if it does not match.
+
+| Build | File | Version | SHA-256 |
+| --- | --- | --- | --- |
+| linux-x86_64-deb | `ricochet-server_<version>-1_amd64.deb` | 0.27.0 | `f7c1884ef26be48bca10d38004a389bfd0188518b5f10ad6a8753217deede11f` |
+| linux-aarch64-deb | `ricochet-server_<version>-1_arm64.deb` | 0.27.0 | `3a5b2b4a70409ff8fe0ad89c288302339ad894cbfdb269be387ab0dd4b2291c7` |
+| linux-x86_64-rpm | `ricochet-server-<version>-1.el10.x86_64.rpm` | 0.27.0 | `621ee85e4617d1e3fd2c76829682e10f566b02a20a79eb6c672cbe9429a7f2aa` |
+| linux-aarch64-rpm | `ricochet-server-<version>-1.el10.aarch64.rpm` | 0.27.0 | `4bc1a1b696e67b7770596e5cd6aced731ce204ff29bffd7786991a8603e94a14` |
+| linux-x86_64-tar | `ricochet-<version>-x86_64.tar.gz` | 0.27.0 | `40b64af8bb085177be1e17c3cab3d3364c9dbd5cad3e9f49f5dc6e9245026c5d` |
+| linux-aarch64-tar | `ricochet-<version>-aarch64.tar.gz` | 0.27.0 | `e6d1b3ae2300998c82c6a394893e153c2f025ed4cfcbe46403a8ea6a023cb171` |
+| macos-aarch64-tar | `ricochet-<version>-aarch64-macos.tar.gz` | 0.27.0 | `d91abe48b550a5b89ab4fadf6e343072394b9e9be691b8866dc2684a01967039` |
+| windows-x86_64-zip | `ricochet-<version>-x86_64-windows.zip` | 0.27.0 | `53b143be0690f69f95df31ea9627e1455f0e25ce502f768683fe0a164adf1421` |
+| windows-aarch64-zip | `ricochet-<version>-aarch64-windows.zip` | 0.27.0 | `46fda6d5f8a5fb9fb1748f91e69a1d6d912a7680ce9aa2cbc52a2edeaf7967c2` |
+
+```sh
+# Linux
+curl -fLO https://dl.ricochet.rs/ricochet-server/<version>/<file>
+echo "<sha256>  <file>" | sha256sum -c -
+
+# macOS
+curl -fLO https://dl.ricochet.rs/ricochet-server/<version>/<file>
+echo "<sha256>  <file>" | shasum -a 256 -c -
+```
+
+```powershell
+# Windows PowerShell
+curl.exe -fLO https://dl.ricochet.rs/ricochet-server/<version>/<file>
+if ((Get-FileHash <file> -Algorithm SHA256).Hash -ne "<sha256>") { throw "Checksum does not match" }
+```
+
 ## Debian and Ubuntu
 
 ```sh
-VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
-ARCH=$(dpkg --print-architecture)
-curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-server_${VERSION#v}-1_${ARCH}.deb
-sudo apt install ./ricochet-server_${VERSION#v}-1_${ARCH}.deb
+sudo apt install ./ricochet-server_<version>-1_<arch>.deb
 ```
 
 ## RHEL and AlmaLinux
 
 ```sh
-VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
-ARCH=$(uname -m)
-curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
-sudo dnf install ./ricochet-server-${VERSION#v}-1.el10.${ARCH}.rpm
+sudo dnf install ./ricochet-server-<version>-1.el10.<arch>.rpm
 ```
 
 Use `dnf install` for upgrades and downgrades too, not `dnf upgrade`.
@@ -60,14 +87,11 @@ sudo systemctl status ricochet-server
 Use it only on a Linux system without a package, because it has no service, AppArmor profile, or language tools.
 
 ```sh
-VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
-curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-x86_64.tar.gz
-tar -xzf ricochet-${VERSION#v}-x86_64.tar.gz
+tar -xzf ricochet-<version>-<arch>.tar.gz
 chmod +x ricochet-server
 sudo mv ricochet-server /usr/local/bin/ricochet
 ```
 
-Replace `x86_64` with `aarch64` on an `arm64` machine.
 Ricochet runs content in rootless containers, so the account that runs it needs subordinate IDs, and Ubuntu 23.10 and newer need an AppArmor profile:
 
 ```sh
@@ -97,9 +121,7 @@ Apple Silicon only.
 Keep the name `ricochet-server` so it does not replace the `ricochet` CLI on the same machine.
 
 ```sh
-VERSION=$(curl -s https://ricochet.rs/releases.json | grep -o '"latest": *"[^"]*"' | grep -o 'v[0-9.]*')
-curl -fLO https://s3.eu-central-003.backblazeb2.com/ricochet-server/${VERSION#v}/ricochet-${VERSION#v}-aarch64-macos.tar.gz
-tar -xzf ricochet-${VERSION#v}-aarch64-macos.tar.gz
+tar -xzf ricochet-<version>-aarch64-macos.tar.gz
 chmod +x ricochet-server
 sudo mv ricochet-server /usr/local/bin/ricochet-server
 ricochet-server start --config /path/to/ricochet-config.toml
@@ -110,15 +132,13 @@ Install `uv`, `juliaup`, and `renv` yourself, because the macOS binary does not 
 ## Windows
 
 ```powershell
-$Version = (Invoke-RestMethod https://ricochet.rs/releases.json).latest.TrimStart("v")
-Invoke-WebRequest "https://s3.eu-central-003.backblazeb2.com/ricochet-server/$Version/ricochet-$Version-x86_64-windows.zip" -OutFile "ricochet-$Version-x86_64-windows.zip"
-Expand-Archive "ricochet-$Version-x86_64-windows.zip" -DestinationPath . -Force
+Expand-Archive "ricochet-<version>-<arch>-windows.zip" -DestinationPath . -Force
 New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\Programs\Ricochet" | Out-Null
 Move-Item .\ricochet-server.exe "$env:LOCALAPPDATA\Programs\Ricochet\ricochet-server.exe" -Force
 ricochet-server start --config C:\path\to\ricochet-config.toml
 ```
 
-Replace `x86_64` with `aarch64` on an `arm64` machine, and add `%LOCALAPPDATA%\Programs\Ricochet` to `PATH`.
+Add `%LOCALAPPDATA%\Programs\Ricochet` to `PATH`.
 Windows has no `--daemon` or `stop`, so stop it with Ctrl+C or run it under a service manager.
 
 ## System libraries for package builds

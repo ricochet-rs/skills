@@ -76,7 +76,7 @@ resources:
 ```
 
 ```sh
-helm install ricochet oci://ghcr.io/ricochet-rs/ricochet-helm --namespace ricochet --values values.yaml
+helm install ricochet oci://ghcr.io/ricochet-rs/ricochet-helm --version 1.5.0 --namespace ricochet --values values.yaml
 kubectl --namespace ricochet rollout status deployment/ricochet
 ```
 
@@ -158,8 +158,8 @@ Turn it on only when content owners are trusted.
 The chart version differs from the Ricochet version, so check `appVersion` first:
 
 ```sh
-helm show chart oci://ghcr.io/ricochet-rs/ricochet-helm
-helm upgrade ricochet oci://ghcr.io/ricochet-rs/ricochet-helm --namespace ricochet --values values.yaml
+helm show chart oci://ghcr.io/ricochet-rs/ricochet-helm --version 1.5.0
+helm upgrade ricochet oci://ghcr.io/ricochet-rs/ricochet-helm --version 1.5.0 --namespace ricochet --values values.yaml
 ```
 
 Back up the home and content volumes before upgrading.
