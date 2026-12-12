@@ -143,7 +143,7 @@ ricochet login -S https://ricochet.example.com -k rico_...
 - Pass a key directly with `-k`.
 
 Keys from `ricochet login` expire after 8 hours, so expect to sign in again in a new session.
-For automation, create a key in the web UI and set `RICOCHET_API_KEY`.
+For automation, create a key in the web UI and sign in with `ricochet login --api-key <KEY> --no-browser`.
 
 The CLI chooses the server in this order:
 
@@ -151,7 +151,6 @@ The CLI chooses the server in this order:
 2. `-S` or `--server`, matched to a profile name, then to a configured address
 3. The default profile
 
-`RICOCHET_API_KEY` replaces the stored key for the chosen server.
 `ricochet config` prints the resolved settings, and `ricochet config -A` includes the stored keys.
 
 ## Describe the item
@@ -322,7 +321,7 @@ secrets = [
 
 | Message | Fix |
 | --- | --- |
-| `No API key configured` | Run `ricochet login -S <profile>`, or set `RICOCHET_API_KEY`. |
+| `No API key configured` | Run `ricochet login -S <profile>`. |
 | `Credentials are invalid or expired for server <url>` | The key is missing, wrong, or older than 8 hours. Run `ricochet login -S <url>`. |
 | `Cannot run init in non-interactive mode` | Run `ricochet detect -F json`, then write `_ricochet.toml` by hand. |
 | `No _ricochet.toml found in <dir>` | Create the file, or pass the directory that has it. |

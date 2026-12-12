@@ -8,7 +8,7 @@ description: Use when calling the Ricochet REST API from code or curl, including
 Everything the CLI does goes through the Ricochet API, so code can do it too.
 Prefer the `ricochet` CLI when a shell is available, because it handles authentication, encryption, and polling.
 
-Use the API from code that runs without the CLI: another app, a scheduled job, a webhook receiver, or a CI step.
+Use the API from code that runs without the CLI: another app, a scheduled job, or a CI step.
 
 ## Read the API docs first
 
@@ -32,7 +32,7 @@ If the docs do not list it, the server does not support it.
 Send an API key in the `Authorization` header with the `Key` scheme, not `Bearer`:
 
 ```sh
-curl https://ricochet.example.com/api/v0/check_key -H "Authorization: Key $RICOCHET_API_KEY"
+curl https://ricochet.example.com/api/v0/check_key -H "Authorization: Key YOUR_API_KEY"
 ```
 
 Create a key on the server's **Credentials** page at `https://<server>/credentials`.
@@ -60,8 +60,11 @@ Store the key as an environment variable or a CI secret, never in code.
 
 ## Run a task and wait for it
 
+When the CLI is installed, `ricochet task invoke <ID> --wait` starts the run and waits for it.
+Without the CLI, start the run:
+
 ```sh
-curl -X POST "$RICOCHET_SERVER/api/v0/content/$ID/invoke" -H "Authorization: Key $RICOCHET_API_KEY"
+curl -X POST "$RICOCHET_SERVER/api/v0/content/$ID/invoke" -H "Authorization: Key YOUR_API_KEY"
 ```
 
 Send the request without a body. The response has the run's ID:
@@ -73,7 +76,7 @@ Send the request without a body. The response has the run's ID:
 Poll the run until `status` is no longer `pending`:
 
 ```sh
-curl "$RICOCHET_SERVER/api/v0/content/$ID/invocations/$RUN_ID" -H "Authorization: Key $RICOCHET_API_KEY"
+curl "$RICOCHET_SERVER/api/v0/content/$ID/invocations/$RUN_ID" -H "Authorization: Key YOUR_API_KEY"
 ```
 
 `status` is `pending` while queued or running, then `success`, `failure`, or `cancelled`.
@@ -81,64 +84,7 @@ curl "$RICOCHET_SERVER/api/v0/content/$ID/invocations/$RUN_ID" -H "Authorization
 
 Poll every few seconds.
 You cannot pass parameters to a run.
-
-R with httr2:
-
-```r
-library(httr2)
-
-ricochet <- function(path) {
-  request(Sys.getenv("RICOCHET_SERVER")) |>
-    req_url_path(path) |>
-    req_headers(Authorization = paste("Key", Sys.getenv("RICOCHET_API_KEY")))
-}
-
-run <- ricochet(sprintf("/api/v0/content/%s/invoke", id)) |>
-  req_method("POST") |>
-  req_perform() |>
-  resp_body_json()
-
-repeat {
-  status <- ricochet(sprintf("/api/v0/content/%s/invocations/%s", id, run$id)) |>
-    req_perform() |>
-    resp_body_json()
-  if (status$status != "pending") break
-  Sys.sleep(5)
-}
-```
-
-Python with `httpx`:
-
-```python
-import os, time
-import httpx
-
-client = httpx.Client(
-    base_url=os.environ["RICOCHET_SERVER"],
-    headers={"Authorization": f"Key {os.environ['RICOCHET_API_KEY']}"},
-)
-
-run = client.post(f"/api/v0/content/{item_id}/invoke").raise_for_status().json()
-while (status := client.get(f"/api/v0/content/{item_id}/invocations/{run['id']}").json())["status"] == "pending":
-    time.sleep(5)
-```
-
-Julia with HTTP.jl and JSON3:
-
-```julia
-using HTTP, JSON3
-
-server = ENV["RICOCHET_SERVER"]
-headers = ["Authorization" => "Key $(ENV["RICOCHET_API_KEY"])"]
-
-run = JSON3.read(HTTP.post("$server/api/v0/content/$id/invoke", headers).body)
-
-status = "pending"
-while status == "pending"
-    sleep(5)
-    status = JSON3.read(HTTP.get("$server/api/v0/content/$id/invocations/$(run.id)", headers).body).status
-end
-```
+From R, Python, or Julia, make the same two requests with the language's HTTP client, as the API docs describe.
 
 ## Follow a deployment
 
@@ -148,8 +94,8 @@ Its `restore_state` is `queued`, `restoring`, or `cancelling` while packages ins
 To read the install log, list the deployment's logs, then stream one:
 
 ```sh
-curl "$RICOCHET_SERVER/api/v0/content/deployments/$DEPLOYMENT_ID/logs" -H "Authorization: Key $RICOCHET_API_KEY"
-curl -N "$RICOCHET_SERVER/api/v0/content/logs/$LOG_ID" -H "Authorization: Key $RICOCHET_API_KEY"
+curl "$RICOCHET_SERVER/api/v0/content/deployments/$DEPLOYMENT_ID/logs" -H "Authorization: Key YOUR_API_KEY"
+curl -N "$RICOCHET_SERVER/api/v0/content/logs/$LOG_ID" -H "Authorization: Key YOUR_API_KEY"
 ```
 
 The first returns `{"log_ids": [...]}`, with one log for each architecture the install runs on.

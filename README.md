@@ -45,7 +45,24 @@ codex plugin marketplace add ricochet-rs/skills
 
 Then install **ricochet** or **ricochet Admin** from the Codex plugins directory.
 
-### MCP server
+### Pi
+
+In pi, install the repository as one package:
+
+```bash
+pi install git:github.com/ricochet-rs/skills@main
+```
+
+## Plugins
+
+| Plugin           | Persona                        | Skills                                                                                              |
+| ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `ricochet`       | Data scientists and developers | Deploying apps, reports, notebooks, and scripts, then running, scheduling, scaling, and fixing them |
+| `ricochet-admin` | Server administrators          | Installing, configuring, securing, and monitoring a self-hosted Ricochet server                     |
+
+Use `ricochet` if you are a user of a ricochet server and `ricochet-admin` if you want to install or maintain a ricochet server.
+
+## MCP server
 
 The `ricochet` plugin starts an **MCP** server via the CLI command `ricochet mcp` for Codex and pi.
 The MCP server uses your credentials that are saved from the CLI.
@@ -69,36 +86,14 @@ On macOS it uses the `ricochet` formula from the [`ricochet-rs/homebrew-tap`](ht
 On Linux and Windows it downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases) and checks its SHA-256.
 To connect another assistant, see [AI Assistants](https://docs.ricochet.rs/latest/user/managing-content/5-ai-assistants/) or ask the `ricochet-mcp` skill.
 
-## Plugins
+## Need a place to deploy?
 
-| Plugin           | Persona                        | Skills                                                                                              |
-| ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------- |
-| `ricochet`       | Data scientists and developers | Deploying apps, reports, notebooks, and scripts, then running, scheduling, scaling, and fixing them |
-| `ricochet-admin` | Server administrators          | Installing, configuring, securing, and monitoring a self-hosted Ricochet server                     |
+You will need a ricochet server to deploy to.
 
-Use `ricochet` if you are a user of a ricochet server and `ricochet-admin` if you want to install or maintain a ricochet server.
-
-### Pi
-
-In pi, install the repository as one package:
-
-```bash
-pi install git:github.com/ricochet-rs/skills@main
-```
-
-Pi reads the package on the next start or after `/reload`, and loads every skill listed below as a `/skill:<name>` command, such as `/skill:ricochet-cli` and `/skill:ricochet-install`.
-Check the package with `pi list`, update it with `pi update --extensions`, and remove it with `pi remove git:github.com/ricochet-rs/skills`.
-
-The plugin split below applies only to Claude Code and Codex; pi loads both skill sets from the same package.
-The package also has a pi extension that starts `ricochet mcp`, as described in [MCP server](#mcp-server).
-
-## Create an instance
-
-You need a ricochet instance to deploy to:
-
-- [Ricochet Cloud](https://cloud.ricochet.rs) can host one for you, with a free 14-day trial.
-- To host your own, the `ricochet-admin` plugin walks you through it, or follow [docs.ricochet.rs](https://docs.ricochet.rs).
-- A self-hosted server runs as the free Community Edition until you add a license from [ricochet.rs/pricing](https://ricochet.rs/pricing).
+- **Public demo server**: [try.ricochet.rs](https://try.ricochet.rs)
+- Create a cloud instance (30 day free trial) on [cloud.ricochet.rs](https://cloud.ricochet.rs)
+- Self-host the free [Community Edition] see the install docs: [docs.ricochet.rs](https://docs.ricochet.rs).
+- Or purchase a license from [ricochet.rs/pricing](https://ricochet.rs/pricing).
 
 ## What you can ask
 
@@ -134,7 +129,7 @@ You need a ricochet instance to deploy to:
 | `ricochet-apps`            | Choose the content type and make an app, report, or script work once deployed  |
 | `ricochet-user-auth`       | Identify the signed-in user and restrict access by group or role               |
 | `ricochet-scheduling`      | Run scripts, reports, and notebooks on a schedule                              |
-| `ricochet-automation`      | Run tasks from webhooks, CI, or other tasks                                    |
+| `ricochet-automation`      | Run tasks from CI or other tasks                                               |
 | `ricochet-rest-api`        | Call Ricochet from code with an API key                                        |
 | `ricochet-scaling`         | Set instance counts and connection limits for apps                             |
 | `ricochet-resources`       | Set CPU and memory for apps and tasks                                          |
