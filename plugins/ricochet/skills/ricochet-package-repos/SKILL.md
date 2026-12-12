@@ -32,12 +32,7 @@ r = { CRAN = "https://cran.rpkgs.com", MYORG = "https://myorg.r-universe.dev" }
 To use Posit Package Manager or p3m.dev, name the repository URL for the server's Linux distribution, for example `https://p3m.dev/cran/__linux__/noble/latest` for Ubuntu 24.04.
 Ask the user which distribution their Ricochet server runs before choosing a Linux binary URL, because a binary built for another distribution can fail to load.
 
-Keep the local project on the same repository so the lockfile records it:
-
-```r
-options(repos = c(CRAN = "https://cran.rpkgs.com"))
-renv::snapshot()
-```
+Keep the local project on the same repository: set the same CRAN repository in the local R session before `renv::snapshot()`, so the lockfile records it.
 
 The table must be named `[repositories]`.
 Ricochet does not read any other name, such as `[packages]`, so a misnamed table silently has no effect.
