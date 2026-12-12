@@ -64,10 +64,9 @@ Use `ricochet` if you are a user of a ricochet server and `ricochet-admin` if yo
 
 ## MCP server
 
-The `ricochet` plugin starts an **MCP** server via the CLI command `ricochet mcp` for Codex and pi.
-The MCP server uses your credentials that are saved from the CLI.
+The ricochet CLI provides an MCP server which can be used by your agents.
 
-Login before you start your session
+Login before you create your MCP connection.
 
 ```bash
 # add a server if you haven't already (this becomes the default)
@@ -80,6 +79,16 @@ Using Claude Code, we recommend adding the MCP server user wide:
 ```bash
 claude mcp add --scope user ricochet -- ricochet mcp
 ```
+
+Using Codex, add the MCP server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.ricochet]
+command = "ricochet"
+args = ["mcp"]
+```
+
+`pi` installs the MCP server automatically.
 
 If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you, after asking first.
 On macOS it uses the `ricochet` formula from the [`ricochet-rs/homebrew-tap`](https://github.com/ricochet-rs/homebrew-tap) Homebrew tap.
@@ -164,7 +173,6 @@ plugins/
 ├── ricochet/
 │   ├── plugin.json                 Codex manifest
 │   ├── .claude-plugin/plugin.json  Claude Code manifest
-│   ├── mcp.json                    Starts `ricochet mcp` in Codex
 │   ├── skills/
 │   └── evals/
 └── ricochet-admin/
@@ -174,7 +182,7 @@ plugins/
     └── evals/
 ```
 
-Each skill is a folder with a `SKILL.md`, optional `references/`, and `agents/openai.yaml` for Codex.
+Each skill is a folder with a `SKILL.md`, optional `references/`, and, in `ricochet-admin`, `agents/openai.yaml` for Codex.
 
 ---
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Ricochet MCP"
-  short_description: "Connect an AI assistant to Ricochet"
-  default_prompt: "Use $ricochet-mcp to connect this assistant to my Ricochet server."

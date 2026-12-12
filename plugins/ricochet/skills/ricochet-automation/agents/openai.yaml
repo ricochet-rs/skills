@@ -1,4 +1,0 @@
-interface:
-  display_name: "Ricochet Automation"
-  short_description: "Trigger Ricochet from CI and other tasks"
-  default_prompt: "Use $ricochet-automation to run this task when the repository is pushed."
