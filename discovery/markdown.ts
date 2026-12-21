@@ -223,7 +223,7 @@ export function llmsIndex(
 }
 
 /** A Cloudflare-style `_headers` file with the discovery headers and every page's `Link`. */
-export function headersFile(pages: Page[]): string {
+export function headersFile(pages: Page[], site: URL): string {
   const fixed = discoveryHeaders().map(({ path, headers }) =>
     [path, ...Object.entries(headers).map(([name, value]) => `  ${name}: ${value}`)].join(
       '\n',
@@ -236,12 +236,15 @@ export function headersFile(pages: Page[]): string {
       const link = `  Link: ${agentLinkHeader(page.markdownPath)}`;
       const route = page.htmlPath.replace(/\/$/, '');
       const routes = route === '' ? ['/'] : [route, `${route}/`];
+      // Use the slash form: Cloudflare answers /pricing with a 308 to /pricing/.
+      const canonical = new URL(`${route}/`, site).href;
 
       return [
         ...routes.flatMap((path) => [path, link, '']),
         page.markdownPath,
         '  Content-Type: text/markdown; charset=utf-8',
         link,
+        `  Link: <${canonical}>; rel="canonical"`,
       ].join('\n');
     });
 

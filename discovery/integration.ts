@@ -174,7 +174,7 @@ export function agentDiscovery(options: AgentDiscoveryOptions) {
         );
 
         if (options.headersFile) {
-          await write(outDir, '_headers', headersFile(built));
+          await write(outDir, '_headers', headersFile(built, site));
         }
 
         logger.info(
