@@ -1,5 +1,12 @@
 import { expect, test } from 'bun:test';
-import { extract, llmsIndex, refreshTarget, turndown, type Page } from './markdown.ts';
+import {
+  extract,
+  headersFile,
+  llmsIndex,
+  refreshTarget,
+  turndown,
+  type Page,
+} from './markdown.ts';
 
 const site = new URL('https://docs.ricochet.rs');
 
@@ -60,4 +67,44 @@ test('llms.txt groups pages and lists optional links', () => {
   expect(index).toContain('## Docs\n\n- [Home](https://docs.ricochet.rs/v0-24/index.md)');
   expect(index).toContain('## Releases\n\n- [Releases](https://docs.ricochet.rs/releases/index.md)');
   expect(index).toContain('- [Website](https://ricochet.rs): the product site');
+});
+
+test('_headers gives each markdown twin a canonical Link to its HTML page', () => {
+  const page = (htmlPath: string, markdownPath: string): Page => ({
+    htmlPath,
+    markdownPath,
+    title: '',
+    description: '',
+    markdown: '',
+  });
+  const headers = headersFile(
+    [page('/pricing', '/pricing.md'), page('/', '/index.md')],
+    new URL('https://ricochet.rs'),
+  );
+  const agentLink = (markdownPath: string) =>
+    '  Link: <https://docs.ricochet.rs>; rel="service-doc", ' +
+    '</openapi.json>; rel="service-desc"; type="application/openapi+json", ' +
+    '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", ' +
+    '</llms.txt>; rel="describedby"; type="text/plain", ' +
+    `<${markdownPath}>; rel="alternate"; type="text/markdown", ` +
+    '</sitemap-index.xml>; rel="sitemap"; type="application/xml"';
+
+  expect(headers).toContain(
+    [
+      '/pricing.md',
+      '  Content-Type: text/markdown; charset=utf-8',
+      agentLink('/pricing.md'),
+      '  Link: <https://ricochet.rs/pricing/>; rel="canonical"',
+    ].join('\n'),
+  );
+  expect(headers).toContain(
+    [
+      '/index.md',
+      '  Content-Type: text/markdown; charset=utf-8',
+      agentLink('/index.md'),
+      '  Link: <https://ricochet.rs/>; rel="canonical"',
+    ].join('\n'),
+  );
+  expect(headers).toContain(`/pricing/\n${agentLink('/pricing.md')}\n\n/pricing.md\n`);
+  expect(headers.split('rel="canonical"').length - 1).toBe(2);
 });
