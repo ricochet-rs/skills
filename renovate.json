@@ -2,6 +2,26 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>ricochet-rs/renovate-config"],
   "customDatasources": {
+    "ricochet-cli-linux-x86_64": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/cli-releases.json",
+      "transformTemplates": ["{\"releases\": [releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.x86_64.tar}]}"]
+    },
+    "ricochet-cli-linux-aarch64": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/cli-releases.json",
+      "transformTemplates": ["{\"releases\": [releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.aarch64.tar}]}"]
+    },
+    "ricochet-cli-darwin-arm64": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/cli-releases.json",
+      "transformTemplates": ["{\"releases\": [releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.macos.aarch64.tar}]}"]
+    },
+    "ricochet-cli-darwin-x86_64": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/cli-releases.json",
+      "transformTemplates": ["{\"releases\": [releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.macos.x86_64.tar}]}"]
+    },
+    "ricochet-cli-windows-x86_64": {
+      "defaultRegistryUrlTemplate": "https://ricochet.rs/cli-releases.json",
+      "transformTemplates": ["{\"releases\": [releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.windows.x86_64.tar}]}"]
+    },
     "ricochet-server-linux-x86_64-deb": {
       "defaultRegistryUrlTemplate": "https://ricochet.rs/releases.json",
       "transformTemplates": ["{\"releases\": releases[checksums].{\"version\": $substringAfter(version, \"v\"), \"digest\": checksums.linux.x86_64.deb}}"]
@@ -42,14 +62,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "ricochet CLI builds pinned in the ricochet-cli skill",
+      "description": "ricochet CLI builds pinned in the ricochet-cli skill, read from cli-releases.json",
       "managerFilePatterns": ["/^plugins/ricochet/skills/ricochet-cli/SKILL\\.md$/"],
       "matchStrings": [
-        "\\| (?<depName>(?:linux|windows)-[a-z0-9_]+) \\| `[^`]+` \\| (?<currentValue>[0-9.]+) \\| `(?<currentDigest>[0-9a-f]{64})` \\|"
+        "\\| (?<depName>(?:linux|darwin|windows)-[a-z0-9_]+) \\| `[^`]+` \\| (?<currentValue>[0-9.]+) \\| `(?<currentDigest>[0-9a-f]{64})` \\|"
       ],
-      "datasourceTemplate": "github-release-attachments",
-      "packageNameTemplate": "ricochet-rs/cli",
-      "extractVersionTemplate": "^v(?<version>.+)$"
+      "datasourceTemplate": "custom.ricochet-cli-{{{depName}}}"
     },
     {
       "customType": "regex",
