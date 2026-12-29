@@ -75,9 +75,8 @@ Then run `/mcp`, select **ricochet**, and select **Authenticate**.
 
 To connect another assistant, see [AI Assistants](https://docs.ricochet.rs/latest/user/managing-content/5-ai-assistants/) or ask the `ricochet-mcp` skill.
 
-If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you on Linux and Windows, after asking first.
-It downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases) and checks its SHA-256.
-On macOS, follow the [CLI install instructions](https://docs.ricochet.rs/latest/user/deployment/1-ricochet-cli/).
+If the `ricochet` CLI isn't installed, the `ricochet-cli` skill can install it for you on Linux, macOS, and Windows, after asking first.
+It downloads a pinned release from [`ricochet-rs/cli`](https://github.com/ricochet-rs/cli/releases), or from `dl.ricochet.rs` on macOS, and checks its SHA-256.
 
 ## Need a place to deploy?
 
