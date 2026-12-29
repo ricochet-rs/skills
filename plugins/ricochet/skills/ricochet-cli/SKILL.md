@@ -14,9 +14,11 @@ Run `ricochet <COMMAND> --help` for every flag.
 
 Ask the user before installing, because it downloads and runs a program.
 
-On macOS, send the user to the [CLI install instructions](https://docs.ricochet.rs/latest/user/deployment/1-ricochet-cli/).
+Download the build using the version, file, and SHA-256 from this table:
 
-On Linux, WSL, or Windows, download the build from `https://github.com/ricochet-rs/cli/releases/download/v<version>/<file>`, using the version, file, and SHA-256 from this table.
+- **Linux, WSL, or Windows**: `https://github.com/ricochet-rs/cli/releases/download/v<version>/<file>`
+- **macOS**: `https://dl.ricochet.rs/ricochet-cli/v<version>/<file>`
+
 Check the SHA-256 before extracting, and stop if it does not match.
 
 | Build | File | Version | SHA-256 |
@@ -24,6 +26,8 @@ Check the SHA-256 before extracting, and stop if it does not match.
 | linux-x86_64 | `ricochet-<version>-linux-x86_64.tar.gz` | 1.5.0 | `119bad57aa10571693931a6fa4641c4ea94dd262fe4da51cf7c83af0cd34f59a` |
 | linux-aarch64 | `ricochet-<version>-linux-aarch64.tar.gz` | 1.5.0 | `2617562a63c6f48f8043fd835bc9e7365a4a179c65a497b93639df51a1824bb4` |
 | windows-x86_64 | `ricochet-<version>-windows-x86_64.exe.tar.gz` | 1.5.0 | `07c26938ae251c6a4ab47fc2010f0b5eb096e6e883b2be7db3a5ab857637fa4e` |
+| darwin-arm64 | `ricochet-<version>-darwin-arm64.tar.gz` | 1.6.1 | `15bc02f7e0ca9d33a71b569aa5974bdf5ba7d59ba677c7aca87406768b603824` |
+| darwin-x86_64 | `ricochet-<version>-darwin-x86_64.tar.gz` | 1.6.1 | `3a8b764cd3079efa3a9e0389e45877a7e6d05942424fad8282c94649e72a31ef` |
 
 ```sh
 # Linux and WSL
@@ -32,6 +36,15 @@ echo "<sha256>  <file>" | sha256sum -c -
 tar -xzf <file>
 mkdir -p ~/.local/bin
 mv ricochet-<version>-linux-<arch> ~/.local/bin/ricochet
+```
+
+```sh
+# macOS
+curl -fLO https://dl.ricochet.rs/ricochet-cli/v<version>/<file>
+echo "<sha256>  <file>" | shasum -a 256 -c -
+tar -xzf <file>
+mkdir -p ~/.local/bin
+mv ricochet ~/.local/bin/ricochet
 ```
 
 ```powershell
@@ -332,5 +345,5 @@ secrets = [
 
 ## Keep the CLI current
 
-When the CLI is too old for a command, install the version pinned above the same way, or on macOS, send the user to the CLI install instructions.
+When the CLI is too old for a command, install the version pinned above the same way.
 Update checks are off when `CI` or `RICOCHET_NO_UPDATE_CHECK` is set, when `skip_update_check` is true in the config, or for Homebrew installs.
